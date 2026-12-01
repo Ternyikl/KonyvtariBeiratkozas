@@ -1,0 +1,80 @@
+﻿<Window x:Class="KonyvtariBeiratkozas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KonyvtariBeiratkozas"
+        mc:Ignorable="d"
+        Title="Könyvtári Beíratkozás" Height="560" Width="420">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Könyvtári Beíratkozás" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,10,10" FontSize="18" FontWeight="Bold"/>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Felhasználó név:" Grid.Row="0" Grid.Column="0"/>
+                <TextBox x:Name="tbFNev" Grid.Row="0" Grid.Column="1" Margin="0,2,10,10"/>
+
+                <Label Content="Életkor:" Grid.Row="1" Grid.Column="0"/>
+                <TextBox x:Name="tbKor" Grid.Row="1" Grid.Column="1" Margin="0,2,10,10"/>
+
+
+                <Label Content="Kedvenc Műfaj:" Grid.Row="2" Grid.Column="0" Margin="0,0,10,10"/>
+                <ComboBox x:Name="cboxMufaj" Width="170" Height="25" Grid.Row="2" Grid.Column="1" Margin="0,2,10,10" SelectionChanged="pizzaMeret_SelectionChanged" VerticalAlignment="Center" HorizontalAlignment="Left" HorizontalContentAlignment="Left">
+                    <ComboBoxItem>Regény</ComboBoxItem>
+                    <ComboBoxItem>Sci-fi</ComboBoxItem>
+                    <ComboBoxItem>Fantasy</ComboBoxItem>
+                    <ComboBoxItem>Történelmi</ComboBoxItem>
+                    <ComboBoxItem>Ismeret terjesztő</ComboBoxItem>
+                    <ComboBoxItem>Mese</ComboBoxItem>
+                </ComboBox>
+
+                <CheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" x:Name="cbSub" Content="Felíratkozik a hírlevélre" Margin="0,0,15,5" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+
+
+                <Label Content="Tagság típusa:" Grid.Row="4" Grid.Column="0" Margin="0,0,10,10"/>
+                <StackPanel Grid.Row="4" Grid.Column="1">
+                    <RadioButton x:Name="rbNormal" Content="Normál" GroupName="Tagsag" IsChecked="True"/>
+                    <RadioButton x:Name="rbDiak" Content="Diák" GroupName="Tagsag"/>
+                    <RadioButton x:Name="rbNyugdijas" Content="Nyugdíjas" GroupName="Tagsag"/>
+                </StackPanel>
+
+                <Button Grid.Row="5" Grid.Column="1" x:Name="btn_rendeles" Content="Mentés" Height="35" Margin="20,10,20,10" Click="btn_rendeles_Click"/>
+            </Grid>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" x:Name="tbEredmeny"/>
+
+        <Label Grid.Row="3" Content="Eddig regisztrált olvasók:"/>
+
+        <ListBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" x:Name="lbOlvasok" DisplayMemberPath="Nev"/>
+
+    </Grid>
+</Window>
